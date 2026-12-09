@@ -1,0 +1,59 @@
+@startuml
+skinparam classIconStyle true
+hide empty methods
+hide empty fields
+
+title Boutique de cosmétiques - Modèle logique (DEA)
+
+entity Boutique {
+   * boutique_id : INT
+   --
+   * code : VARCHAR
+   * nom : VARCHAR
+   * adresse : VARCHAR
+   * ville : VARCHAR
+   * telephone : VARCHAR
+}
+
+entity Categorie {
+   * categorie_id : INT
+   --
+   * nom : ENUM {maquillage, soins_visage, soins_corps, soins_cheveux, parfums, accessoires}
+   * libelle : VARCHAR
+}
+
+entity Produit {
+  * produit_id : INT
+  --
+  * code : VARCHAR
+  * nom : VARCHAR
+  * marque : VARCHAR
+  * prix : DECIMAL
+  * seuil_alerte : INT
+}
+
+entity Fournisseur {
+  *fournisseur_id : INT
+  --
+  * nom : VARCHAR
+  * email : VARCHAR
+  * telephone : VARCHAR
+  * ville : VARCHAR
+}
+
+entity Stock {
+  * stock_id : INT
+  --
+  * quantite : INT
+}
+
+entity Employe {
+  * employe_id :
+  --
+  * numero_employe : VARCHAR
+  * nom : VARCHAR
+  * prenom : VARCHAR
+  * date_embauche : DATE
+  * role : ENUM {caissier, conseiller, gerant}
+}
+@enduml
