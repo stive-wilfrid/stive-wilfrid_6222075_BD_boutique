@@ -56,4 +56,46 @@ entity Employe {
   * date_embauche : DATE
   * role : ENUM {caissier, conseiller, gerant}
 }
+
+entity Client {
+  * client_id :
+  --
+  * nom : VARCHAR
+  * prenom : VARCHAR
+  * email : VARCHAR
+  * telephone : VARCHAR
+  * date_inscription : DATE
+}
+
+entity Vente {
+  * vente_id : INT
+  --
+  * numero : INT
+  * date : TIMSTAMP
+  * type_remise : VARCHAR
+  * montant_remise : DECIMAL
+}
+
+entity LigneVente {
+  * lignevente_id : INT
+  --
+  * quantite : INT
+  * prix_unitaire : DECIMAL
+}
+
+entity Avis {
+  * avis_id : INT
+  --
+  * note : INT
+  * commentaire : TEXT
+  * date_avis : DATE
+
+}
+
+entity PointsFidelite {
+  * pointsfidelite_id : INT
+  --
+  * points : INT
+
+}
 @enduml
