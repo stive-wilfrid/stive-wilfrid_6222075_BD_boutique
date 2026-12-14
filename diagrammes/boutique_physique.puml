@@ -4,14 +4,14 @@
 !define Fk(x) <i>x</i>
 
 skinparam classIconStyle false
-hipe empty methods
+hide empty methods
 hide empty fields
 
 title Boutique de cosmétiques - Modèle physique
 
 
 TABLE(Boutique, "Boutique") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *code : VARCHAR(10)
     *nom : VARCHAR(50)
     *adresse : VARCHAR(100)
@@ -20,13 +20,13 @@ TABLE(Boutique, "Boutique") {
 }
 
 TABLE(Categorie, "Categorie") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *nom : type_categorie
     *libelle : VARCHAR(50)
 }
 
 TABLE(Produit, "Produit") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *code : VARCHAR(50)
     *nom : VARCHAR(50)
     *marque : VARCHAR(60)
@@ -36,7 +36,7 @@ TABLE(Produit, "Produit") {
 }
 
 TABLE(Fournisseur, "Fournisseur") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *nom : VARCHAR(50)
     *email : VARCHAR(50)
     *telephone : INT
@@ -44,29 +44,29 @@ TABLE(Fournisseur, "Fournisseur") {
 }
 
 TABLE(ProduitFournisseur, "ProduitFournisseur") {
-    *Pk(Fk(produit_id)) : INT
-    *Pk(Fk(fournisseur_id)) : INT
+    *PK(Fk(produit_id)) : INT
+    *PK(FK(fournisseur_id)) : INT
 }
 
 TABLE(Stock, "Stock") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *quantite : INT
     *Fk(boutique_id) : INT
-    *Fk(produit_id) : INT
+    *FK(produit_id) : INT
 }
 
 TABLE(Employe, "Employe") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *numero_employe : VARCHAR(10)
     *nom : VARCHAR(50)
     *prenom : VARCHAR(50)
     *date_embauche : DATE
     *role : type_role
-    *Fk(boutique_id) : INT
+    *FK(boutique_id) : INT
 }
 
 TABLE(Client, "Client") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *nom : VARCHAR(50)
     *prenom : VARCHAR(50)
     *email : VARCHAR(100)
@@ -75,38 +75,38 @@ TABLE(Client, "Client") {
 }
 
 TABLE(Vente, "Vente") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *numero : INT
     *date : INT
     *type_remise : VARCHAR(20)
     *montant_remise : DECIMAL(10,2)
-    *Fk(boutique_id) : INT
-    *Fk(employe_id) : INT
-    *Fk(client_id) : INT
+    *FK(boutique_id) : INT
+    *FK(employe_id) : INT
+    *FK(client_id) : INT
 }
 
 TABLE(LigneVente, "LigneVente") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *quantite : INT
     *prix_unitaire : DECIMAL(10,2)
     *FK(vente_id) : INT
-    *Fk(produit_id) : INT
+    *FK(produit_id) : INT
 }
 
 TABLE(Avis, "Avis") {
-    *Pk(id) : INT
+    *PK(id) : INT
     *note : INT
     *commentaire : TEXT
     *date_avis : DATE
-    *Fk(client_id) : INT
-    *Fk(produit_id) : INT
+    *FK(client_id) : INT
+    *FK(produit_id) : INT
 }
 
 TABLE(PointsFidelite, "PointsFidelite") {
-    *Pk(id) :INT
+    *PK(id) :INT
     *points : INT
-    *Fk(client_id) : INT
-    *Fk(vente_id) : INT
+    *FK(client_id) : INT
+    *FK(vente_id) : INT
 }
 
 Categorie "1" -- "0..*" Produit : categorie_id >
@@ -119,3 +119,9 @@ Boutique "1" -- "0..*" Vente : boutique_id >
 Employe "1" -- "0..*" Vente : employe_id >
 Client "0..1" -- "0..*" Vente : client_id >
 Vente "1" -- "1..*" LigneVente : vente_id >
+Produit "1" -- "0..*" LigneVente : produit_id >
+Client "1" -- "0..*" Avis : client_id >
+Produit "1" -- "0..*" Avis : produit_id >
+Client "1" -- "0..*" PointsFidelite : client_id >
+Vente "1" -- "0..1" PointsFidelite : vente_id >
+@enduml
