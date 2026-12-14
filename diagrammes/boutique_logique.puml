@@ -98,4 +98,19 @@ entity PointsFidelite {
   * points : INT
 
 }
+
+Produit "0..*" -- "1" Categorie : appartient >
+Produit "0..*" -- "1..*" Fournisseur : est fourni par >
+Boutique "1" -- "0..*" Stock : possede >
+Stock "0..*" -- "1" Produit : concerne >
+Boutique "1" -- "1..*" Employe : emploie >
+Boutique "1" -- "0..*" Vente : enregistre >
+Employe "1" -- "0..*" Vente : effectue >
+Client "0..1" -- "0..*" Vente : passe >
+Vente "1" -- "1..*" LigneVente : contient >
+LigneVente "0..*" -- "1" Produit : concerne >
+Client "1" -- "0..*" Avis : redige >
+Avis "0..*" -- "1" Produit : porte sur >
+Cleint "1" -- "0..*" PointsFidelite : accumule >
+Vente "1" -- "0..1" PointsFidelite : genere >
 @enduml
