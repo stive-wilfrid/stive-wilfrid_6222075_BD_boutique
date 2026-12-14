@@ -11,5 +11,111 @@ title Boutique de cosmétiques - Modèle physique
 
 
 TABLE(Boutique, "Boutique") {
-    *Pk(id
+    *Pk(id) : INT
+    *code : VARCHAR(10)
+    *nom : VARCHAR(50)
+    *adresse : VARCHAR(100)
+    *ville : VARCHAR(50)
+    *telephone : INT
 }
+
+TABLE(Categorie, "Categorie") {
+    *Pk(id) : INT
+    *nom : type_categorie
+    *libelle : VARCHAR(50)
+}
+
+TABLE(Produit, "Produit") {
+    *Pk(id) : INT
+    *code : VARCHAR(50)
+    *nom : VARCHAR(50)
+    *marque : VARCHAR(60)
+    *prix : DECIMAL(10,2)
+    *seuil_alerte : INT
+    *FK(categorie_id) : INT
+}
+
+TABLE(Fournisseur, "Fournisseur") {
+    *Pk(id) : INT
+    *nom : VARCHAR(50)
+    *email : VARCHAR(50)
+    *telephone : INT
+    *ville : VARCHAR(50)
+}
+
+TABLE(ProduitFournisseur, "ProduitFournisseur") {
+    *Pk(Fk(produit_id)) : INT
+    *Pk(Fk(fournisseur_id)) : INT
+}
+
+TABLE(Stock, "Stock") {
+    *Pk(id) : INT
+    *quantite : INT
+    *Fk(boutique_id) : INT
+    *Fk(produit_id) : INT
+}
+
+TABLE(Employe, "Employe") {
+    *Pk(id) : INT
+    *numero_employe : VARCHAR(10)
+    *nom : VARCHAR(50)
+    *prenom : VARCHAR(50)
+    *date_embauche : DATE
+    *role : type_role
+    *Fk(boutique_id) : INT
+}
+
+TABLE(Client, "Client") {
+    *Pk(id) : INT
+    *nom : VARCHAR(50)
+    *prenom : VARCHAR(50)
+    *email : VARCHAR(100)
+    *telephone : INT
+    *date_inscription : DATE
+}
+
+TABLE(Vente, "Vente") {
+    *Pk(id) : INT
+    *numero : INT
+    *date : INT
+    *type_remise : VARCHAR(20)
+    *montant_remise : DECIMAL(10,2)
+    *Fk(boutique_id) : INT
+    *Fk(employe_id) : INT
+    *Fk(client_id) : INT
+}
+
+TABLE(LigneVente, "LigneVente") {
+    *Pk(id) : INT
+    *quantite : INT
+    *prix_unitaire : DECIMAL(10,2)
+    *FK(vente_id) : INT
+    *Fk(produit_id) : INT
+}
+
+TABLE(Avis, "Avis") {
+    *Pk(id) : INT
+    *note : INT
+    *commentaire : TEXT
+    *date_avis : DATE
+    *Fk(client_id) : INT
+    *Fk(produit_id) : INT
+}
+
+TABLE(PointsFidelite, "PointsFidelite") {
+    *Pk(id) :INT
+    *points : INT
+    *Fk(client_id) : INT
+    *Fk(vente_id) : INT
+}
+
+Categorie "1" -- "0..*" Produit : categorie_id >
+Produit "1" -- "1..*" ProduitFournisseur : produit_id >
+Fournisseur "1" -- "0..*" ProduitFournisseur : fournisseur_id >
+Boutique "1" -- "0..*" Stock : boutique_id >
+Produit "1" -- "0..*" Stock : produit_id >
+Boutique "1" -- "1..*" Employe : boutique_id >
+Boutique "1" -- "0..*" Vente : boutique_id >
+Employe "1" -- "0..*" Vente : employe_id >
+Client "0..1" -- "0..*" Vente : client_id >
+Vente "1" -- "1..*" LigneVente : vente_id >
