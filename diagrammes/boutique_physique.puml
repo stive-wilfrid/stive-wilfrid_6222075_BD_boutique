@@ -1,7 +1,7 @@
 @startuml
 !define TABLE(name,desc) class name as "desc" << (T,#FFAAAA) >>
-!define Pk(x) <u>x</u>
-!define Fk(x) <i>x</i>
+!define PK(x) <u>x</u>
+!define F(x) <i>x</i>
 
 skinparam classIconStyle false
 hide empty methods
@@ -21,7 +21,7 @@ TABLE(Boutique, "Boutique") {
 
 TABLE(Categorie, "Categorie") {
     *PK(id) : INT
-    *nom : type_categorie
+    *nom :  type_categorie
     *libelle : VARCHAR(50)
 }
 
