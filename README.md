@@ -9,7 +9,7 @@
 ### 1.1 Contexte
 
 Ce projet modélise la base de données d'une petite chaîne de **boutique de cosmétiques** (« Éclat ») qui possède
-cinq succursales à Douala. Il prolonge mon projet de POO (TP2), une application PySide6 de gestion d'une boutique de 
+cinq succursales à Québec. Il prolonge mon projet de POO (TP2), une application PySide6 de gestion d'une boutique de 
 cosmétiques : les classes de cette application qui conservent des données (`Categorie`, `Produit`, `Vente`
 `LigneVente`) deviennent ici des tables, avec les m^mes noms d'attributs et les mêmes règles métier. La base ajoute ce 
 dont une vraie chaîne a besoin : plusieurs succursales, leurs employés, les clients fidèles, les fournisseurs et les 
