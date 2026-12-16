@@ -64,6 +64,9 @@ avis.
 
 ## 2. Modèle logique (diagramme entité-association)
 
+![Modèle logique](boutique_logique.png)
+
+
 <details>
 <summary>Code PlantUML du modèle logique</summary>
 
@@ -194,6 +197,9 @@ Le modèle logique ne contient **aucune clé étrangère**. L'association plusie
 
 
 ## 3. Modèle physique
+
+![Modèle physique](boutique.png)
+
 
 <details>
 <summary>Code PlantUML du modèle physique</summary>
