@@ -6,7 +6,7 @@ hide empty fields
 title Boutique de cosmétiques - Modèle logique (DEA)
 
 entity Boutique {
-   * boutique_id : INT
+   * id : INT
    --
    * code : VARCHAR
    * nom : VARCHAR
@@ -16,14 +16,14 @@ entity Boutique {
 }
 
 entity Categorie {
-   * categorie_id : INT
+   * id : INT
    --
    * nom : ENUM {maquillage, soins_visage, soins_corps, soins_cheveux, parfums, accessoires}
    * libelle : VARCHAR
 }
 
 entity Produit {
-  * produit_id : INT
+  * id : INT
   --
   * code : VARCHAR
   * nom : VARCHAR
@@ -33,7 +33,7 @@ entity Produit {
 }
 
 entity Fournisseur {
-  *fournisseur_id : INT
+  * id : INT
   --
   * nom : VARCHAR
   * email : VARCHAR
@@ -42,13 +42,13 @@ entity Fournisseur {
 }
 
 entity Stock {
-  * stock_id : INT
+  * id : INT
   --
   * quantite : INT
 }
 
 entity Employe {
-  * employe_id :
+  * id :
   --
   * numero_employe : VARCHAR
   * nom : VARCHAR
@@ -58,7 +58,7 @@ entity Employe {
 }
 
 entity Client {
-  * client_id :
+  * id :
   --
   * nom : VARCHAR
   * prenom : VARCHAR
@@ -68,7 +68,7 @@ entity Client {
 }
 
 entity Vente {
-  * vente_id : INT
+  * id : INT
   --
   * numero : INT
   * date : TIMSTAMP
@@ -84,16 +84,16 @@ entity LigneVente {
 }
 
 entity Avis {
-  * avis_id : INT
+  * id : INT
   --
   * note : INT
-  * commentaire : TEXT
+   commentaire : TEXT
   * date_avis : DATE
 
 }
 
 entity PointsFidelite {
-  * pointsfidelite_id : INT
+  * id : INT
   --
   * points : INT
 
