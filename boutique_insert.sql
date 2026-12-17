@@ -1,6 +1,6 @@
 SET search_path TO boutique;
 
--- Succursales
+
 INSERT INTO Boutique (code, nom, adresse, ville, telephone)
 VALUES ('B01', 'Éclat Drummondville', '215 rue Lindsay', 'Drummondville', '819-555-0101'),
        ('B02', 'Éclat Montréal Centre', '1450 rue Sainte-Catherine Ouest', 'Montréal', '514-555-0102'),
@@ -8,7 +8,7 @@ VALUES ('B01', 'Éclat Drummondville', '215 rue Lindsay', 'Drummondville', '819-
        ('B04', 'Éclat Sherbrooke', '3050 boulevard de Portland', 'Sherbrooke', '819-555-0104'),
        ('B05', 'Éclat Trois-Rivières', '4225 boulevard des Forges', 'Trois-Rivières', '819-555-0105');
 
--- Catégories (mêmes valeurs que l'enum Categorie de l'application)
+
 INSERT INTO Categorie (nom, libelle)
 VALUES ('maquillage', 'Maquillage'),
        ('soins_visage', 'Soins du visage'),
@@ -17,18 +17,18 @@ VALUES ('maquillage', 'Maquillage'),
        ('parfums', 'Parfums'),
        ('accessoires', 'Accessoires');
 
--- Clients inscrits au programme de fidélité
+
 INSERT INTO Client (nom, prenom, email, telephone, date_inscription)
-VALUES ('Tremblay', 'Élodie', 'elodie.tremblay@courriel.ca', '819-555-0201', '2026-01-15'),
-       ('Gagnon', 'Marc-André', 'marc.gagnon@courriel.ca', NULL, '2026-02-03'),
+VALUES ('Nkeu', 'Stive', 'stive.nkeu@courriel.ca', '263-383-5226', '2026-01-15'),
+       ('Rinfret', 'Denis', 'denis.rinfret@courriel.ca', NULL, '2026-02-03'),
        ('Roy', 'Sophie', 'sophie.roy@courriel.ca', '514-555-0203', '2026-03-22'),
-       ('Côté', 'Amélie', 'amelie.cote@courriel.ca', '418-555-0204', '2026-05-10'),
-       ('Bouchard', 'Karim', 'karim.bouchard@courriel.ca', '819-555-0205', '2026-06-01'),
+       ('Dolye', 'Christelle', 'christelle.dolye@courriel.ca', '418-555-0204', '2026-05-10'),
+       ('Colas', 'Frantz', 'frantz.colas@courriel.ca', '819-555-0205', '2026-06-01'),
        ('Nguyen', 'Linh', 'linh.nguyen@courriel.ca', NULL, '2026-08-19'),
-       ('Diallo', 'Aïssatou', 'aissatou.diallo@courriel.ca', '819-555-0207', '2026-09-05'),
+       ('Diallo', 'Youssouf', 'youssouf.diallo@courriel.ca', '819-555-0207', '2026-09-05'),
        ('Lefebvre', 'Julie', 'julie.lefebvre@courriel.ca', '819-555-0208', '2026-11-28');
 
--- Fournisseurs (Naturel & Co n'a encore aucun produit au catalogue)
+
 INSERT INTO Fournisseur (nom, email, telephone, ville)
 VALUES ('Distribution Beauté Québec', 'commandes@dbq.ca', '418-555-0301', 'Québec'),
        ('CosmétiPro', 'ventes@cosmetipro.ca', '514-555-0302', 'Montréal'),
@@ -37,7 +37,7 @@ VALUES ('Distribution Beauté Québec', 'commandes@dbq.ca', '418-555-0301', 'Qu�
        ('Accessoires Glam', 'service@accessoiresglam.ca', '450-555-0305', 'Laval'),
        ('Naturel & Co', 'bonjour@naturelco.ca', '819-555-0306', 'Drummondville');
 
--- Produits (catégorie : 1 maquillage, 2 soins_visage, 3 soins_corps, 4 soins_cheveux, 5 parfums, 6 accessoires)
+
 INSERT INTO Produit (code, nom, marque, prix, seuil_alerte, categorie_id)
 VALUES ('C001', 'Crème hydratante', 'Nivea', 14.99, 5, 2),
        ('M004', 'Rouge à lèvres mat', 'L''Oréal', 12.49, 5, 1),
@@ -55,7 +55,7 @@ VALUES ('C001', 'Crème hydratante', 'Nivea', 14.99, 5, 2),
        ('P013', 'Eau de toilette 100 ml', 'Calvin Klein', 64.00, 2, 5),
        ('A007', 'Éponge à maquillage', 'Beautyblender', 27.00, 3, 6);
 
--- Qui fournit quoi (association N:M)
+
 INSERT INTO ProduitFournisseur (produit_id, fournisseur_id)
 VALUES (1, 1),
        (1, 3),
@@ -78,7 +78,7 @@ VALUES (1, 1),
        (14, 4),
        (15, 5);
 
--- Stock de chaque produit dans chaque succursale (boutique_id, produit_id)
+
 INSERT INTO Stock (quantite, boutique_id, produit_id)
 VALUES (8, 1, 1),
        (30, 1, 2),
@@ -141,7 +141,7 @@ VALUES (8, 1, 1),
        (28, 5, 13),
        (25, 5, 14);
 
--- Employés (boutique 1 Drummondville, 2 Montréal, 3 Québec, 4 Sherbrooke, 5 Trois-Rivières)
+
 INSERT INTO Employe (numero_employe, nom, prenom, date_embauche, role, boutique_id)
 VALUES ('E001', 'Pelletier', 'Nadia', '2021-04-12', 'gerant', 1),
        ('E002', 'Morin', 'Kevin', '2024-08-26', 'caissier', 1),
@@ -156,7 +156,7 @@ VALUES ('E001', 'Pelletier', 'Nadia', '2021-04-12', 'gerant', 1),
        ('E011', 'Simard', 'Alexis', '2025-09-02', 'caissier', 5),
        ('E012', 'Mercier', 'Jade', '2026-06-15', 'conseiller', 2);
 
--- Ventes (client_id NULL : client non inscrit ; montant_remise calculé sur le sous-total)
+
 INSERT INTO Vente (numero, date, nom_remise, montant_remise, boutique_id, employe_id, client_id)
 VALUES (1, '2026-09-04 10:15', '10 %', 5.08, 1, 3, 1),
        (2, '2026-09-12 14:40', 'Aucune', 0.00, 2, 5, 3),
@@ -175,7 +175,7 @@ VALUES (1, '2026-09-04 10:15', '10 %', 5.08, 1, 3, 1),
        (15, '2026-12-03 13:30', '10 %', 6.15, 3, 7, 5),
        (16, '2026-12-05 18:20', 'Aucune', 0.00, 1, 3, 3);
 
--- Lignes de vente (prix_unitaire = prix au moment de la vente : en septembre, C001 coûtait 13,99 $ et M004 11,99 $)
+
 INSERT INTO LigneVente (quantite, prix_unitaire, vente_id, produit_id)
 VALUES (2, 13.99, 1, 1),
        (1, 8.79, 1, 4),
@@ -215,7 +215,6 @@ VALUES (2, 13.99, 1, 1),
        (1, 7.99, 16, 12),
        (1, 9.49, 16, 6);
 
--- Points de fidélité : 1 point par dollar du total (taxes incluses), arrondi vers le bas
 INSERT INTO PointsFidelite (points, client_id, vente_id)
 VALUES (52, 1, 1),
        (102, 3, 2),
@@ -230,7 +229,7 @@ VALUES (52, 1, 1),
        (63, 5, 15),
        (20, 3, 16);
 
--- Avis des clients sur les produits
+
 INSERT INTO Avis (note, commentaire, date_avis, client_id, produit_id)
 VALUES (5, 'Hydrate très bien, même en hiver.', '2026-09-10', 1, 1),
        (4, 'Belle tenue, mais un peu asséchant.', '2026-10-01', 4, 2),

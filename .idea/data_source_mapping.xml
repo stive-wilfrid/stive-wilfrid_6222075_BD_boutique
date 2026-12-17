@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/boutique_create.sql" value="c932cdb5-4201-4a75-ad23-eaf1fd531d6f" />
+    <file url="file://$PROJECT_DIR$/boutique_insert.sql" value="c932cdb5-4201-4a75-ad23-eaf1fd531d6f" />
+    <file url="file://$PROJECT_DIR$/boutique_select.sql" value="c932cdb5-4201-4a75-ad23-eaf1fd531d6f" />
+  </component>
+</project>
