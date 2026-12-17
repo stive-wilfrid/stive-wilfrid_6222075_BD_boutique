@@ -226,8 +226,7 @@ ORDER BY mois;
 -- Requête 13 (complexe) — Programme de fidélité : points de chaque
 -- client inscrit, son rang, et ses ventes avec remise. Les clients sans
 -- point apparaissent aussi.
--- Concepts : LEFT JOIN, sous-requête dans le SELECT, GROUP BY,
---            COALESCE, DENSE_RANK() OVER
+-- Concepts : LEFT JOIN, sous-requête dans le SELECT, GROUP BY, COALESCE, DENSE_RANK() OVER
 
 SELECT DENSE_RANK() OVER (ORDER BY COALESCE(SUM(pt.points), 0) DESC) AS rang,
     cl.prenom || ' ' || cl.nom                                     AS client,

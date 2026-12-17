@@ -2,7 +2,7 @@
 
 **Auteur:** Stive Wilfrid
 **Numéro d'étudiant :** 6222075
-**SGBD :** PostgresSQ
+**SGBD :** PostgresSQL
 
 ## 1. Description générale
 
@@ -349,7 +349,7 @@ Passage du modèle logique au modèle physique :
 - `PointFidelite.vente_id` est `UNIQUE`: une vente génère au plus une entrée de point (multiplicité `0..1`).
 
 
-## 4. Description détaillée des entitées 
+## 4. Description détaillée des entités 
 
 
 | Table                | Rôle                                                         | Contraintes importantes                                                    |
@@ -413,7 +413,7 @@ jointure avec `Produit`, ce qui évite la redondance.
 
 1. Cloner le dépot :
    ```console
-   git clone https://github.com/stive-wilfrid_6222075_BD_boutique.git
+https://github.com/stive-wilfrid/stive-wilfrid_6222075_BD_boutique.git
    ```
 2. Dans DataGrip, se connecter au serveur PostgreSQL (base `Postgres`).
 3. Ouvrir et executer les srcipts **dans cet ordre** :
@@ -574,6 +574,7 @@ ORDER BY mois;
 ```
 
 ### 8. Lien de la vidéo du projet de base de données
+
  ````
- https://drive.google.com/file/d/1Qb_eSGtcWoNtpOgouEjoFNDoMIuDoSFj/view?usp=sharing
+ https://drive.google.com/file/d/1nTlFrZuvOkofzk_AXdKqn7Xzb3JblM7B/view?usp=sharing
  ````
