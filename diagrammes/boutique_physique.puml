@@ -13,10 +13,10 @@ title Boutique de cosmétiques - Modèle physique
 TABLE(Boutique, "Boutique") {
     *PK(id) : INT
     *code : VARCHAR(10)
-    *nom : VARCHAR(50)
-    *adresse : VARCHAR(100)
-    *ville : VARCHAR(50)
-    *telephone : INT
+    *nom : VARCHAR(100)
+    *adresse : VARCHAR(150)
+    *ville : VARCHAR(60)
+    *telephone : VARCHAR(20)
 }
 
 TABLE(Categorie, "Categorie") {
@@ -27,8 +27,8 @@ TABLE(Categorie, "Categorie") {
 
 TABLE(Produit, "Produit") {
     *PK(id) : INT
-    *code : VARCHAR(50)
-    *nom : VARCHAR(50)
+    *code : VARCHAR(10)
+    *nom : VARCHAR(100)
     *marque : VARCHAR(60)
     *prix : DECIMAL(10,2)
     *seuil_alerte : INT
@@ -37,10 +37,10 @@ TABLE(Produit, "Produit") {
 
 TABLE(Fournisseur, "Fournisseur") {
     *PK(id) : INT
-    *nom : VARCHAR(50)
-    *email : VARCHAR(50)
-    *telephone : INT
-    *ville : VARCHAR(50)
+    *nom : VARCHAR(100)
+    *email : VARCHAR(100)
+    *telephone : VARCHAR(20)
+    *ville : VARCHAR(60)
 }
 
 TABLE(ProduitFournisseur, "ProduitFournisseur") {
@@ -58,8 +58,8 @@ TABLE(Stock, "Stock") {
 TABLE(Employe, "Employe") {
     *PK(id) : INT
     *numero_employe : VARCHAR(10)
-    *nom : VARCHAR(50)
-    *prenom : VARCHAR(50)
+    *nom : VARCHAR(100)
+    *prenom : VARCHAR(100)
     *date_embauche : DATE
     *role : type_role
     *FK(boutique_id) : INT
@@ -67,18 +67,18 @@ TABLE(Employe, "Employe") {
 
 TABLE(Client, "Client") {
     *PK(id) : INT
-    *nom : VARCHAR(50)
-    *prenom : VARCHAR(50)
+    *nom : VARCHAR(100)
+    *prenom : VARCHAR(100)
     *email : VARCHAR(100)
-    *telephone : INT
+    *telephone : VARCHAR(20)
     *date_inscription : DATE
 }
 
 TABLE(Vente, "Vente") {
     *PK(id) : INT
     *numero : INT
-    *date : INT
-    *type_remise : VARCHAR(20)
+    *date : TIMESTAMP
+    *nom_remise : VARCHAR(20)
     *montant_remise : DECIMAL(10,2)
     *FK(boutique_id) : INT
     *FK(employe_id) : INT

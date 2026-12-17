@@ -57,7 +57,7 @@ FROM LigneVente l
          INNER JOIN Produit p ON p.id = l.produit_id
 WHERE v.numero = 12
 UNION ALL
-SELECT 'Remise (' || type_remise || ')', NULL, NULL, -montant_remise
+SELECT 'Remise (' || nom_remise || ')', NULL, NULL, -montant_remise
 FROM VenteTotal
 WHERE numero = 12
 UNION ALL

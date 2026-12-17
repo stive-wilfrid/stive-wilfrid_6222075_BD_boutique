@@ -122,7 +122,7 @@ entity Stock {
 }
 
 entity Employe {
-  * employe_id :
+  * employe_id : INT
   --
   * numero_employe : VARCHAR
   * nom : VARCHAR
@@ -132,7 +132,7 @@ entity Employe {
 }
 
 entity Client {
-  * client_id :
+  * client_id : INT
   --
   * nom : VARCHAR
   * prenom : VARCHAR
@@ -145,8 +145,8 @@ entity Vente {
   * vente_id : INT
   --
   * numero : INT
-  * date : TIMSTAMP
-  * type_remise : VARCHAR
+  * date : TIMESTAMP
+  * nom_remise : VARCHAR
   * montant_remise : DECIMAL
 }
 
@@ -161,7 +161,7 @@ entity Avis {
   * avis_id : INT
   --
   * note : INT
-  * commentaire : TEXT
+   commentaire : TEXT
   * date_avis : DATE
 
 }
@@ -185,10 +185,12 @@ Vente "1" -- "1..*" LigneVente : contient >
 LigneVente "0..*" -- "1" Produit : concerne >
 Client "1" -- "0..*" Avis : redige >
 Avis "0..*" -- "1" Produit : porte sur >
-Cleint "1" -- "0..*" PointsFidelite : accumule >
+Client "1" -- "0..*" PointsFidelite : accumule >
 Vente "1" -- "0..1" PointsFidelite : genere >
 @enduml
 ```
+
+
 
 </details>
 
@@ -198,7 +200,7 @@ Le modèle logique ne contient **aucune clé étrangère**. L'association plusie
 
 ## 3. Modèle physique
 
-![Modèle physique](boutique.png)
+![Modèle physique](boutique_physique.png)
 
 
 <details>
@@ -220,10 +222,10 @@ title Boutique de cosmétiques - Modèle physique
 TABLE(Boutique, "Boutique") {
     *PK(id) : INT
     *code : VARCHAR(10)
-    *nom : VARCHAR(50)
-    *adresse : VARCHAR(100)
-    *ville : VARCHAR(50)
-    *telephone : INT
+    *nom : VARCHAR(100)
+    *adresse : VARCHAR(150)
+    *ville : VARCHAR(60)
+    *telephone : VARCHAR(20)
 }
 
 TABLE(Categorie, "Categorie") {
@@ -234,8 +236,8 @@ TABLE(Categorie, "Categorie") {
 
 TABLE(Produit, "Produit") {
     *PK(id) : INT
-    *code : VARCHAR(50)
-    *nom : VARCHAR(50)
+    *code : VARCHAR(10)
+    *nom : VARCHAR(100)
     *marque : VARCHAR(60)
     *prix : DECIMAL(10,2)
     *seuil_alerte : INT
@@ -244,10 +246,10 @@ TABLE(Produit, "Produit") {
 
 TABLE(Fournisseur, "Fournisseur") {
     *PK(id) : INT
-    *nom : VARCHAR(50)
-    *email : VARCHAR(50)
-    *telephone : INT
-    *ville : VARCHAR(50)
+    *nom : VARCHAR(100)
+    *email : VARCHAR(100)
+    *telephone : VARCHAR(20)
+    *ville : VARCHAR(60)
 }
 
 TABLE(ProduitFournisseur, "ProduitFournisseur") {
@@ -265,8 +267,8 @@ TABLE(Stock, "Stock") {
 TABLE(Employe, "Employe") {
     *PK(id) : INT
     *numero_employe : VARCHAR(10)
-    *nom : VARCHAR(50)
-    *prenom : VARCHAR(50)
+    *nom : VARCHAR(100)
+    *prenom : VARCHAR(100)
     *date_embauche : DATE
     *role : type_role
     *FK(boutique_id) : INT
@@ -274,18 +276,18 @@ TABLE(Employe, "Employe") {
 
 TABLE(Client, "Client") {
     *PK(id) : INT
-    *nom : VARCHAR(50)
-    *prenom : VARCHAR(50)
+    *nom : VARCHAR(100)
+    *prenom : VARCHAR(100)
     *email : VARCHAR(100)
-    *telephone : INT
+    *telephone : VARCHAR(20)
     *date_inscription : DATE
 }
 
 TABLE(Vente, "Vente") {
     *PK(id) : INT
     *numero : INT
-    *date : INT
-    *type_remise : VARCHAR(20)
+    *date : TIMESTAMP
+    *nom_remise : VARCHAR(20)
     *montant_remise : DECIMAL(10,2)
     *FK(boutique_id) : INT
     *FK(employe_id) : INT
@@ -331,8 +333,8 @@ Client "1" -- "0..*" Avis : client_id >
 Produit "1" -- "0..*" Avis : produit_id >
 Client "1" -- "0..*" PointsFidelite : client_id >
 Vente "1" -- "0..1" PointsFidelite : vente_id >
-
 @enduml
+
 ```
 
 </details>
