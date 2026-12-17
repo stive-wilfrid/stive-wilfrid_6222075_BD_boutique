@@ -572,3 +572,8 @@ ORDER BY mois;
     ├── boutique_logique.puml   # Source PlantUML (aussi dans ce README)
     └── boutique_physique.puml
 ```
+
+### 8. Lien de la vidéo du projet de base de données
+ ````
+ https://drive.google.com/file/d/1Qb_eSGtcWoNtpOgouEjoFNDoMIuDoSFj/view?usp=sharing
+ ````
