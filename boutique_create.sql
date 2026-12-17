@@ -1,3 +1,4 @@
+DROP SCHEMA IF EXISTS "boutique" CASCADE;
 
 CREATE SCHEMA boutique;
 SET search_path TO boutique;
@@ -147,7 +148,7 @@ SELECT v.id                                                  AS vente_id,
        v.date,
        v.boutique_id,
        v.client_id,
-       v.type_remise,
+       v.nom_remise,
        SUM(l.quantite * l.prix_unitaire)                     AS sous_total,
        v.montant_remise,
        ROUND((SUM(l.quantite * l.prix_unitaire) - v.montant_remise) * 0.05, 2)    AS tps,
