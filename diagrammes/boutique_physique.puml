@@ -9,7 +9,6 @@ hide empty fields
 
 title Boutique de cosmétiques - Modèle physique
 
-
 TABLE(Boutique, "Boutique") {
     *PK(id) : INT
     *code : VARCHAR(10)

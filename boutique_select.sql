@@ -1,20 +1,19 @@
--- =====================================================================
--- Projet BD — Boutique de cosmétiques
--- Auteur : Stive Wilfrid (6222075)
---
+
+
+
 -- Requêtes de démonstration. À exécuter après boutique_create.sql et
 -- boutique_insert.sql. Chaque requête est précédée de sa question et
 -- des concepts SQL qu'elle démontre.
--- =====================================================================
+
 
 SET search_path TO boutique;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 1 — Catalogue : tous les produits avec leur catégorie,
 -- triés par catégorie puis par prix décroissant.
 -- Concepts : INNER JOIN, ORDER BY
--- ---------------------------------------------------------------------
+
 SELECT p.code,
        p.nom,
        p.marque,
@@ -25,12 +24,12 @@ FROM Produit p
 ORDER BY c.libelle, p.prix DESC;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 2 — Alerte de stock bas : produits dont la quantité en
 -- succursale est sous le seuil d'alerte (même règle que
 -- Produit.est_en_stock_bas() dans l'application).
 -- Concepts : INNER JOIN sur 3 tables, WHERE, ORDER BY
--- ---------------------------------------------------------------------
+
 SELECT b.nom      AS succursale,
        p.code,
        p.nom      AS produit,
@@ -43,11 +42,10 @@ WHERE s.quantite < p.seuil_alerte
 ORDER BY b.nom, s.quantite;
 
 
--- ---------------------------------------------------------------------
 -- Requête 3 — Reçu de la vente n° 12 : chaque ligne avec son
 -- sous-total, puis les montants calculés par la vue VenteTotal.
 -- Concepts : INNER JOIN, WHERE, vue, UNION ALL
--- ---------------------------------------------------------------------
+
 SELECT p.nom                       AS description,
        l.quantite,
        l.prix_unitaire,
@@ -70,11 +68,10 @@ FROM VenteTotal
 WHERE numero = 12;
 
 
--- ---------------------------------------------------------------------
 -- Requête 4 — Tous les clients inscrits et leurs achats, y compris
 -- ceux qui n'ont encore rien acheté (0 vente, 0 $).
 -- Concepts : LEFT JOIN, GROUP BY, COUNT, COALESCE, ORDER BY
--- ---------------------------------------------------------------------
+
 SELECT cl.prenom || ' ' || cl.nom   AS client,
        COUNT(vt.vente_id)           AS nombre_achats,
        COALESCE(SUM(vt.total), 0)   AS total_depense
@@ -84,11 +81,11 @@ GROUP BY cl.id
 ORDER BY total_depense DESC;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 5 — Les produits fournis par chaque fournisseur, en gardant
 -- aussi les fournisseurs qui ne fournissent encore aucun produit.
 -- Concepts : RIGHT JOIN, LEFT JOIN, STRING_AGG, GROUP BY
--- ---------------------------------------------------------------------
+
 SELECT f.nom                                       AS fournisseur,
        f.ville,
        COUNT(p.id)                                 AS nombre_produits,
@@ -100,11 +97,11 @@ GROUP BY f.id
 ORDER BY nombre_produits DESC, f.nom;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 6 — Catégories qui ont vendu au moins 5 articles, avec le
 -- chiffre d'affaires avant taxes.
 -- Concepts : INNER JOIN, GROUP BY, HAVING, SUM, ORDER BY
--- ---------------------------------------------------------------------
+
 SELECT c.libelle                         AS categorie,
        SUM(l.quantite)                   AS articles_vendus,
        SUM(l.quantite * l.prix_unitaire) AS ventes_avant_taxes
@@ -116,10 +113,10 @@ HAVING SUM(l.quantite) >= 5
 ORDER BY articles_vendus DESC;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 7 — Produits du catalogue qui n'ont jamais été vendus.
 -- Concepts : sous-requête avec NOT IN
--- ---------------------------------------------------------------------
+
 SELECT p.code,
        p.nom,
        p.marque,
@@ -130,11 +127,11 @@ WHERE p.id NOT IN (SELECT l.produit_id
 ORDER BY p.nom;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 8 — Produits plus chers que le prix moyen de leur propre
 -- catégorie.
 -- Concepts : sous-requête corrélée, AVG, ROUND
--- ---------------------------------------------------------------------
+
 SELECT p.nom,
        c.libelle                                       AS categorie,
        p.prix,
@@ -149,12 +146,12 @@ WHERE p.prix > (SELECT AVG(p2.prix)
 ORDER BY c.libelle, p.prix DESC;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 9 — Classement des produits les plus vendus (en quantité).
 -- Le premier correspond à Statistiques.produit_plus_vendu dans
 -- l'application.
 -- Concepts : GROUP BY, RANK() OVER, ORDER BY
--- ---------------------------------------------------------------------
+
 SELECT RANK() OVER (ORDER BY SUM(l.quantite) DESC) AS rang,
     p.nom,
        SUM(l.quantite)                             AS quantite_vendue
@@ -164,12 +161,12 @@ GROUP BY p.id
 ORDER BY rang, p.nom;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 10 (complexe) — Statistiques de chaque succursale : nombre
 -- de ventes, total, panier moyen, et rang de la succursale selon son
 -- total. Seules les succursales avec au moins 3 ventes sont gardées.
 -- Concepts : vue, INNER JOIN, GROUP BY, HAVING, AVG, RANK() OVER
--- ---------------------------------------------------------------------
+
 SELECT RANK() OVER (ORDER BY SUM(vt.total) DESC) AS rang,
     b.nom                                     AS succursale,
        COUNT(*)                                  AS nombre_ventes,
@@ -182,13 +179,13 @@ HAVING COUNT(*) >= 3
 ORDER BY rang;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 11 (complexe) — Le produit le plus vendu dans CHAQUE
 -- succursale (en quantité). En cas d'égalité, tous les produits à
 -- égalité sont affichés.
 -- Concepts : WITH (CTE), GROUP BY, RANK() OVER (PARTITION BY),
 --            filtrage sur le rang
--- ---------------------------------------------------------------------
+
 WITH ventes_par_produit AS (SELECT v.boutique_id,
                                    l.produit_id,
                                    SUM(l.quantite)                                  AS quantite,
@@ -207,12 +204,12 @@ WHERE vpp.rang = 1
 ORDER BY b.nom, p.nom;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 12 (complexe) — Chiffre d'affaires par mois, avec la
 -- variation par rapport au mois précédent et le cumul depuis le début.
 -- Concepts : WITH (CTE), DATE_TRUNC, GROUP BY, LAG() OVER,
 --            SUM() OVER (cumul), ORDER BY
--- ---------------------------------------------------------------------
+
 WITH ventes_mensuelles AS (SELECT DATE_TRUNC('month', date) AS mois,
                                   COUNT(*)                  AS nombre_ventes,
                                   SUM(total)                AS total_mois
@@ -226,14 +223,12 @@ SELECT TO_CHAR(mois, 'YYYY-MM')                            AS mois,
 FROM ventes_mensuelles
 ORDER BY mois;
 
-
--- ---------------------------------------------------------------------
 -- Requête 13 (complexe) — Programme de fidélité : points de chaque
 -- client inscrit, son rang, et ses ventes avec remise. Les clients sans
 -- point apparaissent aussi.
 -- Concepts : LEFT JOIN, sous-requête dans le SELECT, GROUP BY,
 --            COALESCE, DENSE_RANK() OVER
--- ---------------------------------------------------------------------
+
 SELECT DENSE_RANK() OVER (ORDER BY COALESCE(SUM(pt.points), 0) DESC) AS rang,
     cl.prenom || ' ' || cl.nom                                     AS client,
        COALESCE(SUM(pt.points), 0)                                    AS points,
@@ -247,11 +242,11 @@ GROUP BY cl.id
 ORDER BY rang, client;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 14 — Note moyenne des produits qui ont reçu au moins 2 avis,
 -- triée de la meilleure à la moins bonne.
 -- Concepts : INNER JOIN, GROUP BY, HAVING, AVG, ROUND, ORDER BY
--- ---------------------------------------------------------------------
+
 SELECT p.nom,
        p.marque,
        COUNT(a.id)          AS nombre_avis,
@@ -263,12 +258,12 @@ HAVING COUNT(a.id) >= 2
 ORDER BY note_moyenne DESC, p.nom;
 
 
--- ---------------------------------------------------------------------
+
 -- Requête 15 — Ventes effectuées par chaque employé (caissier ou
 -- autre), avec le nom de sa succursale, du plus performant au moins
 -- performant. Les employés sans vente apparaissent avec 0.
 -- Concepts : LEFT JOIN, INNER JOIN, GROUP BY, COALESCE, ORDER BY
--- ---------------------------------------------------------------------
+
 SELECT e.prenom || ' ' || e.nom   AS employe,
        e.role,
        b.nom                      AS succursale,

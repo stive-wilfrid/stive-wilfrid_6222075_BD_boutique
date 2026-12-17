@@ -1,6 +1,6 @@
 SET search_path TO boutique;
 
-
+-- Succursales
 INSERT INTO Boutique (code, nom, adresse, ville, telephone)
 VALUES ('B01', 'Éclat Drummondville', '215 rue Lindsay', 'Drummondville', '819-555-0101'),
        ('B02', 'Éclat Montréal Centre', '1450 rue Sainte-Catherine Ouest', 'Montréal', '514-555-0102'),
